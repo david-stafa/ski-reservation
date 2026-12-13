@@ -36,17 +36,20 @@ export default async function middleware(req: NextRequest) {
   const isBeforeOpen = now <= SEASONAL_COUNTDOWN_END;
   const isCountdownPage = path === "/countdown";
   const isLoginPage = path === "/login";
+  // The printed QR code links here, so it has to work all year round
+  const isRulesPage = path === "/pravidla";
 
   //Redirect if:
   // - only in production
   // - it's before countdown end
-  // - not on countdown page and not on login page
+  // - not on countdown, login or rules page
   // - not authenticated
   if (
     isProduction &&
     isBeforeOpen &&
     !isCountdownPage &&
     !isLoginPage &&
+    !isRulesPage &&
     !session?.userId
   ) {
     return NextResponse.redirect(new URL("/countdown", req.nextUrl));
